@@ -31,4 +31,4 @@ You have full control over your data. You can export a backup of your vault at a
 
 ## 7. Contact Information
 If you have any questions or concerns regarding this Privacy Policy, please contact the developer at:
-[autom8edit@gmail.com](mailto:autom8edit@gmail.com)
+[support@autom8ed.me](mailto:support@autom8ed.me)
