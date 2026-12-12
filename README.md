@@ -1,6 +1,9 @@
-# 🔐 Autom8ed Vault v1.0
+# 🔐 Autom8ed Vault
 
-**Professional Chrome extension for offline TOTP (Time-based One-Time Password) management with intelligent auto-injection capabilities.**
+**Local-first Chrome / Brave / Edge extension for offline TOTP (Time-based One-Time Password) management with AES-GCM 256-bit encryption and intelligent auto-injection.**
+
+- **Chrome Web Store (1-click install):** [Install Autom8ed Vault](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)
+- **Website & Privacy Policy:** [autom8ed.me/mfa](https://autom8ed.me/mfa/) · [Privacy Policy](https://autom8ed.me/mfa/privacy/)
 
 ---
 
@@ -58,6 +61,13 @@ Autom8ed-Vault/
 ---
 
 ## 🚀 Installation
+
+### Option 1 — Chrome Web Store (Recommended, 1-Click)
+
+Install directly in Chrome, Brave, or Edge from the official listing:
+👉 **[Autom8ed Vault on the Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)**
+
+### Option 2 — Self-Built / Offline GitHub Setup ZIP
 
 Chrome will not 1-click-install a `.crx` downloaded from GitHub (it only allows
 that from the Chrome Web Store). The GitHub path is a setup zip: extract and
