@@ -6,74 +6,175 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Autom8ed Vault</title>
   <style>
-    /* ====== Popup Theme Variables (default view) ====== */
+    /* ====== Popup Theme Variables (default: Autom8ed Midnight Gold) ====== */
     :root {
+      --text-color: #f8fafc;
+      --muted-text: #94a3b8;
+      --bg-gradient-start: #060b16;
+      --bg-gradient-end: #091121;
+      --card-bg: #0b1426;
+      --item-bg: #0d182e;
+      --item-hover: #132240;
+      --primary-start: #0a1326;
+      --primary-end: #070e1c;
+      --primary-border: #1e3354;
+      --primary-badge: #13223d;
+      --badge-text: #fbbf24;
+      --btn-bg-start: #0c162b;
+      --btn-bg-end: #111f3b;
+      --btn-border: #1e3354;
+      --btn-hover-border: #f59e0b;
+      --accent-color: #f59e0b;
+      --accent-bright: #fbbf24;
+      --link-color: #94a3b8;
+      --input-bg: #060c19;
+      --input-border: #1e3354;
+      --input-text: #f8fafc;
+      --extra-bg-start: #091121;
+      --extra-bg-end: #0d172c;
+    }
+
+    :root[data-theme="black"] {
       --text-color: #f0f0f0;
+      --muted-text: #888888;
       --bg-gradient-start: #1e1e1e;
       --bg-gradient-end: #2d2d2d;
+      --card-bg: #2a2a2a;
+      --item-bg: #1e1e1e;
+      --item-hover: #252525;
       --primary-start: #1a1a1a;
       --primary-end: #0a0a0a;
       --primary-border: #333333;
       --primary-badge: #444444;
+      --badge-text: #f0f0f0;
       --btn-bg-start: #333333;
       --btn-bg-end: #444444;
       --btn-border: #555555;
+      --btn-hover-border: #888888;
       --accent-color: #00cc66;
+      --accent-bright: #00ff88;
       --link-color: #888888;
       --input-bg: #1e1e1e;
       --input-border: #555555;
       --input-text: #ffffff;
+      --extra-bg-start: #2a2a2a;
+      --extra-bg-end: #353535;
     }
 
     :root[data-theme="gruvbox"] {
       --bg-gradient-start: #282828;
       --bg-gradient-end: #3c3836;
+      --card-bg: #32302f;
+      --item-bg: #282828;
+      --item-hover: #3c3836;
       --text-color: #ebdbb2;
+      --muted-text: #a89984;
       --primary-start: #3c3836;
       --primary-end: #282828;
       --primary-border: #504945;
       --primary-badge: #b16286;
+      --badge-text: #ebdbb2;
       --btn-bg-start: #504945;
       --btn-bg-end: #3c3836;
       --btn-border: #665c54;
+      --btn-hover-border: #d79921;
       --accent-color: #d79921;
+      --accent-bright: #fabd2f;
       --link-color: #d3869b;
       --input-bg: #282828;
       --input-border: #504945;
+      --input-text: #ebdbb2;
+      --extra-bg-start: #3c3836;
+      --extra-bg-end: #504945;
     }
 
     :root[data-theme="blue"] {
+      --bg-gradient-start: #1a1a1a;
+      --bg-gradient-end: #2d2d2d;
+      --card-bg: #2a2a2a;
+      --item-bg: #1e1e1e;
+      --item-hover: #252525;
+      --text-color: #f0f0f0;
+      --muted-text: #888888;
       --primary-start: #0066cc;
       --primary-end: #0052a3;
       --primary-border: #0052a3;
       --primary-badge: #0066cc;
+      --badge-text: #ffffff;
+      --btn-bg-start: #333333;
+      --btn-bg-end: #444444;
+      --btn-border: #555555;
+      --btn-hover-border: #0099ff;
       --accent-color: #00cc66;
+      --accent-bright: #00ff88;
+      --link-color: #888888;
       --input-bg: #1e1e1e;
       --input-border: #555555;
+      --input-text: #ffffff;
+      --extra-bg-start: #2a2a2a;
+      --extra-bg-end: #353535;
     }
 
     :root[data-theme="flashbang"] {
       --bg-gradient-start: #ffffff;
       --bg-gradient-end: #f5f5f5;
+      --card-bg: #ffffff;
+      --item-bg: #f8fafc;
+      --item-hover: #eef2f6;
       --text-color: #111111;
+      --muted-text: #555555;
       --primary-start: #f0f0f0;
       --primary-end: #e0e0e0;
       --primary-border: #cccccc;
       --primary-badge: #dddddd;
+      --badge-text: #111111;
       --btn-bg-start: #ffffff;
       --btn-bg-end: #f0f0f0;
       --btn-border: #cccccc;
+      --btn-hover-border: #0055cc;
       --accent-color: #ff3333;
+      --accent-bright: #cc0000;
       --link-color: #0055cc;
       --input-bg: #ffffff;
       --input-border: #cccccc;
+      --input-text: #111111;
+      --extra-bg-start: #f8f8f8;
+      --extra-bg-end: #eeeeee;
     }
 
     /* ====== Manager Theme Variables ====== */
     :root[data-view="manager"] {
+      --bg-gradient-start: #060b16;
+      --bg-gradient-end: #091121;
+      --card-bg: #0b1426;
+      --item-bg: #0d182e;
+      --item-hover: #132240;
+      --text-color: #f8fafc;
+      --muted-text: #94a3b8;
+      --primary-start: #0a1428;
+      --primary-end: #070e1d;
+      --primary-border: #1e3354;
+      --primary-shadow: rgba(0, 0, 0, 0.55);
+      --primary-hover-start: #132342;
+      --primary-hover-end: #0c172e;
+      --accent-color: #f59e0b;
+      --accent-bright: #fbbf24;
+      --input-bg: #060c19;
+      --input-border: #1e3354;
+      --input-text: #f8fafc;
+      --save-btn-bg: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+      --save-btn-hover: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      --save-btn-text: #060b16;
+    }
+
+    :root[data-view="manager"][data-theme="black"] {
       --bg-gradient-start: #1a1a1a;
       --bg-gradient-end: #2d2d2d;
+      --card-bg: #2a2a2a;
+      --item-bg: #1e1e1e;
+      --item-hover: #252525;
       --text-color: #f0f0f0;
+      --muted-text: #888888;
       --primary-start: #1a1a1a;
       --primary-end: #0a0a0a;
       --primary-border: #333333;
@@ -81,15 +182,23 @@
       --primary-hover-start: #2a2a2a;
       --primary-hover-end: #1a1a1a;
       --accent-color: #888888;
+      --accent-bright: #cccccc;
       --input-bg: #222222;
       --input-border: #444444;
       --input-text: #ffffff;
+      --save-btn-bg: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+      --save-btn-hover: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
+      --save-btn-text: #ffffff;
     }
 
     :root[data-view="manager"][data-theme="gruvbox"] {
       --bg-gradient-start: #282828;
       --bg-gradient-end: #3c3836;
+      --card-bg: #32302f;
+      --item-bg: #282828;
+      --item-hover: #3c3836;
       --text-color: #ebdbb2;
+      --muted-text: #a89984;
       --primary-start: #3c3836;
       --primary-end: #282828;
       --primary-border: #504945;
@@ -97,12 +206,23 @@
       --primary-hover-start: #504945;
       --primary-hover-end: #3c3836;
       --accent-color: #d79921;
+      --accent-bright: #fabd2f;
       --input-bg: #3c3836;
       --input-border: #504945;
       --input-text: #ebdbb2;
+      --save-btn-bg: linear-gradient(135deg, #b57614 0%, #d79921 100%);
+      --save-btn-hover: linear-gradient(135deg, #d79921 0%, #fabd2f 100%);
+      --save-btn-text: #1d2021;
     }
 
     :root[data-view="manager"][data-theme="blue"] {
+      --bg-gradient-start: #1a1a1a;
+      --bg-gradient-end: #2d2d2d;
+      --card-bg: #2a2a2a;
+      --item-bg: #1e1e1e;
+      --item-hover: #252525;
+      --text-color: #f0f0f0;
+      --muted-text: #888888;
       --primary-start: #0066cc;
       --primary-end: #0052a3;
       --primary-border: #0052a3;
@@ -110,15 +230,23 @@
       --primary-hover-start: #0077dd;
       --primary-hover-end: #0063b4;
       --accent-color: #0099ff;
+      --accent-bright: #33bbff;
       --input-bg: #222222;
       --input-border: #444444;
       --input-text: #ffffff;
+      --save-btn-bg: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+      --save-btn-hover: linear-gradient(135deg, #0077dd 0%, #0063b4 100%);
+      --save-btn-text: #ffffff;
     }
 
     :root[data-view="manager"][data-theme="flashbang"] {
       --bg-gradient-start: #ffffff;
       --bg-gradient-end: #f4f4f5;
+      --card-bg: #ffffff;
+      --item-bg: #f8fafc;
+      --item-hover: #eef2f6;
       --text-color: #18181b;
+      --muted-text: #52525b;
       --primary-start: #f4f4f5;
       --primary-end: #e4e4e7;
       --primary-border: #d4d4d8;
@@ -126,9 +254,13 @@
       --primary-hover-start: #e4e4e7;
       --primary-hover-end: #d4d4d8;
       --accent-color: #2563eb;
+      --accent-bright: #1d4ed8;
       --input-bg: #ffffff;
       --input-border: #cccccc;
       --input-text: #111111;
+      --save-btn-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      --save-btn-hover: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --save-btn-text: #ffffff;
     }
 
     /* ====== Shared Reset & View Toggle ====== */
@@ -139,15 +271,27 @@
     }
 
     body {
-      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      background:
+        radial-gradient(circle at 86% 4%, rgba(245, 158, 11, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 96%, rgba(37, 99, 235, 0.15), transparent 46%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100%;
       color: var(--text-color);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       padding: 0;
       margin: 0;
     }
 
+    :root[data-theme="black"] body,
+    :root[data-theme="gruvbox"] body,
+    :root[data-theme="blue"] body,
+    :root[data-theme="flashbang"] body {
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    }
+
     :root:not([data-view="manager"]) body {
-      width: 300px;
+      width: 316px;
     }
 
     :root[data-view="manager"] body {
@@ -168,18 +312,42 @@
       display: block;
     }
 
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .brand-icon-sm {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: block;
+    }
+
+    .brand-icon-lg {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: block;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+
     /* ====== Popup View Styles ====== */
     #popupView header {
       background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
-      padding: 15px;
+      padding: 14px 15px 13px;
       text-align: center;
-      border-bottom: 2px solid var(--primary-border);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 1px solid var(--primary-border);
     }
 
     #popupView h1 {
       font-size: 16px;
       margin: 0;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     #popupView .profile-buttons {
@@ -191,13 +359,13 @@
       background: linear-gradient(135deg, var(--btn-bg-start) 0%, var(--btn-bg-end) 100%);
       color: var(--text-color);
       border: 1px solid var(--btn-border);
-      padding: 12px;
+      padding: 11px 12px;
       margin-bottom: 8px;
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.2s ease;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.18s ease;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -206,10 +374,10 @@
     }
 
     #popupView .profile-btn:hover {
-      background: linear-gradient(135deg, var(--btn-bg-end) 0%, var(--btn-border) 100%);
-      border-color: #888;
+      background: linear-gradient(135deg, var(--btn-bg-end) 0%, var(--item-hover) 100%);
+      border-color: var(--btn-hover-border);
       transform: translateY(-1px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     #popupView .profile-btn:active {
@@ -219,11 +387,13 @@
 
     #popupView .profile-btn .badge {
       background: var(--primary-badge);
-      color: var(--text-color);
+      color: var(--badge-text);
+      border: 1px solid var(--primary-border);
       padding: 2px 6px;
-      border-radius: 3px;
+      border-radius: 4px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: Consolas, 'Courier New', monospace;
     }
 
     #popupView .profile-btn.auto {
@@ -232,32 +402,36 @@
 
     #popupView .countdown {
       font-size: 11px;
-      opacity: 0.7;
+      font-family: Consolas, 'Courier New', monospace;
+      color: var(--accent-bright);
+      opacity: 0.92;
       margin-left: auto;
+      min-width: 24px;
+      text-align: right;
     }
 
     #popupView .footer {
       padding: 10px;
       text-align: center;
       border-top: 1px solid var(--primary-border);
+      background: rgba(6, 11, 22, 0.35);
     }
 
     #popupView .footer a {
-      color: var(--link-color);
+      color: var(--accent-bright);
       text-decoration: none;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     #popupView .footer a:hover {
       text-decoration: underline;
-      color: #bbbbbb;
     }
 
     #popupView .empty-state {
       padding: 30px 20px;
       text-align: center;
-      color: #888;
+      color: var(--muted-text);
     }
 
     #popupView .empty-state p {
@@ -266,30 +440,31 @@
     }
 
     #popupView .empty-state a {
-      color: var(--link-color);
+      color: var(--accent-bright);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     #popupView .status-msg {
-      padding: 8px;
-      margin: 10px;
-      border-radius: 4px;
+      padding: 8px 10px;
+      margin: 10px 10px 0;
+      border-radius: 6px;
       font-size: 12px;
+      font-weight: 600;
       text-align: center;
       display: none;
     }
 
     #popupView .status-msg.success {
-      background: #00cc6644;
-      border: 1px solid #00cc66;
-      color: #00ff88;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #10b981;
+      color: #34d399;
     }
 
     #popupView .status-msg.error {
-      background: #cc000044;
-      border: 1px solid #cc0000;
-      color: #ff6666;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid #ef4444;
+      color: #f87171;
     }
 
     #popupView .slot-settings {
@@ -297,11 +472,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 6px 10px;
-      background: var(--bg-gradient-end);
+      padding: 7px 10px;
+      background: var(--card-bg);
       border-bottom: 1px solid var(--primary-border);
       font-size: 11px;
-      color: var(--link-color);
+      color: var(--muted-text);
     }
 
     #popupView .slot-settings button {
@@ -320,8 +495,8 @@
     }
 
     #popupView .slot-settings button:hover {
-      background: var(--btn-bg-end);
-      border-color: var(--text-color);
+      background: var(--item-hover);
+      border-color: var(--accent-color);
     }
 
     #popupView .slot-settings input {
@@ -329,7 +504,8 @@
       text-align: center;
       background: var(--input-bg);
       border: 1px solid var(--input-border);
-      color: var(--text-color);
+      color: var(--accent-bright);
+      font-weight: 700;
       border-radius: 4px;
       font-size: 12px;
       padding: 2px;
@@ -346,15 +522,15 @@
       background: transparent;
       border: 1px dashed var(--btn-border);
       border-radius: 6px;
-      color: var(--link-color);
+      color: var(--muted-text);
       font-size: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     #popupView .more-toggle:hover {
-      color: var(--text-color);
-      border-color: var(--text-color);
+      color: var(--accent-bright);
+      border-color: var(--accent-color);
     }
 
     #popupView .more-toggle .arrow {
@@ -372,52 +548,70 @@
     }
 
     #popupView .more-list .profile-btn.extra {
-      background: linear-gradient(135deg, #2a2a2a 0%, #353535 100%);
-      border-color: #444;
+      background: linear-gradient(135deg, var(--extra-bg-start) 0%, var(--extra-bg-end) 100%);
+      border-color: var(--primary-border);
       font-size: 13px;
       padding: 10px 12px;
     }
 
     /* ====== Manager View Styles ====== */
     #managerView .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 24px 20px;
     }
 
     #managerView header {
       background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
-      padding: 30px;
+      padding: 28px 30px;
       border-radius: 12px;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
       text-align: center;
-      box-shadow: 0 4px 20px var(--primary-shadow);
+      box-shadow: 0 8px 28px var(--primary-shadow);
       border: 1px solid var(--primary-border);
+      border-top: 2px solid var(--accent-color);
     }
 
     #managerView header h1 {
       font-size: 28px;
-      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
 
     #managerView .subtitle {
       font-size: 14px;
-      opacity: 0.9;
+      color: var(--muted-text);
       margin-top: 8px;
     }
 
+    #managerView .pill-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-color);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--accent-bright);
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
     #managerView section {
-      background: #2a2a2a;
-      padding: 25px;
+      background: var(--card-bg);
+      padding: 24px;
       border-radius: 12px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--primary-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
 
     #managerView section h2 {
       color: var(--text-color);
-      margin-bottom: 20px;
-      font-size: 20px;
+      margin-bottom: 18px;
+      font-size: 19px;
+      font-weight: 700;
       border-bottom: 2px solid var(--accent-color);
       padding-bottom: 8px;
     }
@@ -426,7 +620,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     #managerView .section-header h2 {
@@ -436,15 +630,15 @@
     }
 
     #managerView .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     #managerView label {
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-weight: 600;
-      color: #b3b3b3;
-      font-size: 14px;
+      color: var(--muted-text);
+      font-size: 13.5px;
     }
 
     #managerView input[type="text"],
@@ -453,14 +647,14 @@
     #managerView textarea,
     #managerView select {
       width: 100%;
-      padding: 10px;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border-radius: 7px;
       border: 1px solid var(--input-border);
       background: var(--input-bg);
       color: var(--input-text);
       font-family: inherit;
       font-size: 14px;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     #managerView input[type="text"]:focus,
@@ -468,13 +662,13 @@
     #managerView textarea:focus,
     #managerView select:focus {
       outline: none;
-      border-color: #0099ff;
-      box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.1);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
     }
 
     #managerView textarea {
       resize: vertical;
-      font-family: 'Courier New', monospace;
+      font-family: Consolas, 'Courier New', monospace;
       min-height: 80px;
     }
 
@@ -487,7 +681,7 @@
       display: block;
       margin-top: 5px;
       font-size: 12px;
-      color: #888;
+      color: var(--muted-text);
       font-style: italic;
     }
 
@@ -507,85 +701,88 @@
       align-items: center;
       margin: 0;
       cursor: pointer;
+      color: var(--text-color);
     }
 
     #managerView .checkbox-group input[type="checkbox"] {
       width: auto;
       margin-right: 8px;
       cursor: pointer;
+      accent-color: var(--accent-color);
     }
 
     #managerView .btn {
-      padding: 12px 20px;
+      padding: 11px 18px;
       border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      color: white;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: all 0.18s ease;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
     }
 
     #managerView .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
     }
 
     #managerView .btn:active {
       transform: translateY(0);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
 
     #managerView .btn-primary {
-      background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
-      border: 1px solid var(--primary-border);
+      background: var(--save-btn-bg);
+      color: var(--save-btn-text);
+      border: 1px solid var(--accent-color);
     }
 
     #managerView .btn-primary:hover {
-      background: linear-gradient(135deg, var(--primary-hover-start) 0%, var(--primary-hover-end) 100%);
+      background: var(--save-btn-hover);
     }
 
     #managerView .btn-secondary {
-      background: linear-gradient(135deg, #555 0%, #444 100%);
+      background: linear-gradient(135deg, #1e2d4a 0%, #152138 100%);
+      border: 1px solid var(--primary-border);
     }
 
     #managerView .btn-secondary:hover {
-      background: linear-gradient(135deg, #666 0%, #555 100%);
+      background: linear-gradient(135deg, #273b61 0%, #1d2d4a 100%);
     }
 
     #managerView .btn-success {
-      background: linear-gradient(135deg, #00cc66 0%, #00aa55 100%);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
     }
 
     #managerView .btn-success:hover {
-      background: linear-gradient(135deg, #00dd77 0%, #00bb66 100%);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
     }
 
     #managerView .btn-info {
-      background: linear-gradient(135deg, #00aacc 0%, #0088aa 100%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
     }
 
     #managerView .btn-info:hover {
-      background: linear-gradient(135deg, #00bbdd 0%, #0099bb 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     }
 
     #managerView .btn-edit {
-      background: linear-gradient(135deg, #3a7bd5 0%, #2b5ea7 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
     }
 
     #managerView .btn-edit:hover {
-      background: linear-gradient(135deg, #4a8be5 0%, #3b6eb7 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     }
 
     #managerView .btn-danger {
-      background: linear-gradient(135deg, #cc3333 0%, #aa2222 100%);
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
       color: #fff;
     }
 
     #managerView .btn-danger:hover {
-      background: linear-gradient(135deg, #dd4444 0%, #bb3333 100%);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     }
 
     #managerView .button-group {
@@ -600,15 +797,15 @@
     }
 
     #managerView .edit-indicator {
-      background: linear-gradient(135deg, #ff9500 0%, #ff8000 100%);
-      color: white;
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+      color: #060b16;
       padding: 10px 15px;
-      border-radius: 6px;
+      border-radius: 7px;
       margin-bottom: 15px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(255, 149, 0, 0.3);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
     }
 
     #managerView .profile-list {
@@ -617,32 +814,32 @@
     }
 
     #managerView .item {
-      background: #1e1e1e;
-      border: 1px solid #333;
+      background: var(--item-bg);
+      border: 1px solid var(--primary-border);
       border-radius: 8px;
-      padding: 15px;
+      padding: 14px 16px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     #managerView .item:hover {
-      background: #252525;
-      border-color: #555;
-      transform: translateX(5px);
+      background: var(--item-hover);
+      border-color: var(--accent-color);
+      transform: translateX(4px);
     }
 
     #managerView .item.editing {
-      border-color: #ff9500;
-      background: #2a2410;
-      box-shadow: 0 0 0 2px rgba(255, 149, 0, 0.2);
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.1);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
     }
 
     #managerView .item span {
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     #managerView .item div {
@@ -651,13 +848,13 @@
     }
 
     #managerView .item .btn {
-      padding: 8px 15px;
+      padding: 7px 14px;
       font-size: 13px;
     }
 
     #managerView .message {
       padding: 12px;
-      border-radius: 6px;
+      border-radius: 7px;
       margin-top: 15px;
       font-size: 14px;
       text-align: center;
@@ -665,23 +862,23 @@
     }
 
     #managerView .message.ok {
-      background: rgba(0, 204, 102, 0.2);
-      border: 1px solid #00cc66;
-      color: #00ff88;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #10b981;
+      color: #34d399;
     }
 
     #managerView .message.warn {
-      background: rgba(255, 149, 0, 0.2);
-      border: 1px solid #ff9500;
-      color: #ffaa33;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
     }
 
     #managerView footer {
       text-align: center;
       padding: 20px;
-      color: #888;
+      color: var(--muted-text);
       font-size: 12px;
-      border-top: 1px solid #333;
+      border-top: 1px solid var(--primary-border);
       margin-top: 20px;
     }
 
@@ -694,25 +891,25 @@
       border: none;
       font-size: 22px;
       cursor: pointer;
-      color: #555;
+      color: #475569;
       padding: 2px 8px 2px 0;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       flex-shrink: 0;
       line-height: 1;
     }
 
     #managerView .btn-star:hover {
-      color: #ffcc00;
+      color: #fbbf24;
       transform: scale(1.2);
     }
 
     #managerView .btn-star.active {
-      color: #ffcc00;
-      text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+      color: #fbbf24;
+      text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
     }
 
     #managerView .item.quick-access {
-      border-left: 3px solid #ffcc00;
+      border-left: 3px solid var(--accent-color);
     }
 
     :root[data-view="manager"] ::-webkit-scrollbar {
@@ -720,17 +917,17 @@
     }
 
     :root[data-view="manager"] ::-webkit-scrollbar-track {
-      background: #1e1e1e;
+      background: var(--bg-gradient-start);
       border-radius: 5px;
     }
 
     :root[data-view="manager"] ::-webkit-scrollbar-thumb {
-      background: #444;
+      background: var(--primary-border);
       border-radius: 5px;
     }
 
     :root[data-view="manager"] ::-webkit-scrollbar-thumb:hover {
-      background: #555;
+      background: var(--accent-color);
     }
 
     @media (max-width: 768px) {
@@ -759,10 +956,10 @@
   <!-- ====== Popup View ====== -->
   <div id="popupView">
     <header>
-      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 10px;">
-        <h1>🔐 Autom8ed Vault</h1>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 9px;">
+        <h1 class="brand-row"><img src="icon32.png" alt="" class="brand-icon-sm">Autom8ed Vault</h1>
         <select id="workspaceSwitcher"
-          style="padding: 4px 8px; font-size: 11px; border-radius: 4px; border: 1px solid var(--primary-border); background: var(--primary-badge); color: var(--text-color); cursor: pointer; text-align: center;">
+          style="padding: 4px 10px; font-size: 11px; border-radius: 999px; border: 1px solid var(--primary-border); background: var(--primary-badge); color: var(--text-color); cursor: pointer; text-align: center; font-weight: 600;">
           <option value="Default">Default</option>
         </select>
       </div>
@@ -771,10 +968,10 @@
     <div id="statusMsg" class="status-msg"></div>
 
     <div id="unlockScreen" style="padding: 20px; text-align: center;">
-      <p style="margin-bottom: 15px; font-size: 13px;">🔒 Vault is Locked</p>
+      <p style="margin-bottom: 14px; font-size: 13px; color: var(--muted-text); font-weight: 600;">🔒 Vault is Locked</p>
       <input type="password" id="masterPassword" placeholder="Master Password"
-        style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); margin-bottom: 10px;">
-      <button id="unlockBtn" class="profile-btn" style="justify-content: center; background: var(--primary-badge);">Unlock
+        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); margin-bottom: 10px;">
+      <button id="unlockBtn" class="profile-btn" style="justify-content: center; background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); color: #060b16; border-color: #f59e0b; font-weight: 700;">Unlock
         Vault</button>
     </div>
 
@@ -811,22 +1008,24 @@
   <div id="managerView">
     <div class="container">
       <header>
-        <h1>🔐 Autom8ed Vault</h1>
-        <p class="subtitle">Secure offline TOTP management with intelligent auto-injection.</p>
+        <div class="pill-badge">LOCAL-FIRST • AES-GCM 256 • ZERO CLOUD</div>
+        <h1 class="brand-row" style="display:flex;"><img src="icon48.png" alt="" class="brand-icon-lg">Autom8ed Vault</h1>
+        <p class="subtitle">Offline TOTP manager with 1-click &amp; page-load auto-injection.</p>
       </header>
 
       <section class="workspace-section">
         <div style="display:flex; align-items:center; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
-          <div style="display:flex; align-items:center; gap: 10px;">
-            <label for="workspaceSelect" style="font-weight: 600;">Active Workspace:</label>
+          <div style="display:flex; align-items:center; gap: 10px; flex-wrap: wrap;">
+            <label for="workspaceSelect" style="font-weight: 600; margin: 0;">Active Workspace:</label>
             <select id="workspaceSelect"
-              style="padding: 8px; border-radius: 4px; border: 1px solid var(--input-border, #555); background: var(--input-bg, #1e1e1e); color: var(--input-text, #fff); min-width: 150px;">
+              style="padding: 8px 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); width: auto; min-width: 150px;">
               <option value="Default">Default</option>
             </select>
 
-            <label for="themeSelect" style="font-weight: 600; margin-left: 15px;">Theme:</label>
+            <label for="themeSelect" style="font-weight: 600; margin: 0 0 0 10px;">Theme:</label>
             <select id="themeSelect"
-              style="padding: 8px; border-radius: 4px; border: 1px solid var(--input-border, #555); background: var(--input-bg, #1e1e1e); color: var(--input-text, #fff);">
+              style="padding: 8px 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); width: auto; min-width: 190px;">
+              <option value="autom8ed">Autom8ed (Midnight Gold)</option>
               <option value="black">Black (Night)</option>
               <option value="gruvbox">Gruvbox Dark</option>
               <option value="blue">Classic Blue</option>
