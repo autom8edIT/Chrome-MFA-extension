@@ -18,12 +18,8 @@ if (-not $version) { throw "manifest.json has no version." }
 
 $files = @(
     "manifest.json",
-    "background.js",
-    "popup.html", "popup.js",
-    "manager.html", "manager.js",
-    "injector.js", "auto-injector.js",
-    "crypto-helper.js",
-    "styles.css",
+    "vault.html",
+    "vault.js",
     "icon16.png", "icon32.png", "icon48.png", "icon64.png", "icon128.png"
 )
 foreach ($name in $files) {

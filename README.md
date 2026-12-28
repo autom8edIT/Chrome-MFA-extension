@@ -37,15 +37,9 @@
 
 ```text
 Autom8ed-Vault/
-├── manifest.json           # Extension manifest
-├── background.js           # Background service worker
-├── popup.html              # Popup interface
-├── popup.js                # TOTP generation & injection logic
-├── manager.html            # Full vault management UI
-├── manager.js              # Enhanced vault manager
-├── injector.js             # Content script for auto-injection
-├── crypto-helper.js        # Cryptographic operations
-├── styles.css              # Shared stylesheets
+├── manifest.json           # Extension manifest (MV3)
+├── vault.html              # Unified UI (toolbar popup + full manager)
+├── vault.js                # Unified runtime (service worker, content injector, UI, crypto, TOTP)
 ├── README.md               # Documentation
 ├── PRIVACY_POLICY.md       # Privacy policy
 ├── QUICKSTART.md           # Quick start guide

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Autom8ed Vault: Secure TOTP Manager",
   "short_name": "Autom8ed Vault",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A secure, local-first TOTP manager with AES-GCM encryption, multi-workspace support, and auto-injection.",
   "permissions": [
     "storage",
@@ -26,11 +26,11 @@
       "32": "icon32.png",
       "48": "icon48.png"
     },
-    "default_popup": "popup.html",
+    "default_popup": "vault.html",
     "default_title": "Autom8ed Vault"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "vault.js"
   },
   "commands": {
     "inject-default": {

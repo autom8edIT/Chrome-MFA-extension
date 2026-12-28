@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autom8ed Vault</title>
+  <style>
+    /* ====== Popup Theme Variables (default view) ====== */
+    :root {
+      --text-color: #f0f0f0;
+      --bg-gradient-start: #1e1e1e;
+      --bg-gradient-end: #2d2d2d;
+      --primary-start: #1a1a1a;
+      --primary-end: #0a0a0a;
+      --primary-border: #333333;
+      --primary-badge: #444444;
+      --btn-bg-start: #333333;
+      --btn-bg-end: #444444;
+      --btn-border: #555555;
+      --accent-color: #00cc66;
+      --link-color: #888888;
+      --input-bg: #1e1e1e;
+      --input-border: #555555;
+      --input-text: #ffffff;
+    }
+
+    :root[data-theme="gruvbox"] {
+      --bg-gradient-start: #282828;
+      --bg-gradient-end: #3c3836;
+      --text-color: #ebdbb2;
+      --primary-start: #3c3836;
+      --primary-end: #282828;
+      --primary-border: #504945;
+      --primary-badge: #b16286;
+      --btn-bg-start: #504945;
+      --btn-bg-end: #3c3836;
+      --btn-border: #665c54;
+      --accent-color: #d79921;
+      --link-color: #d3869b;
+      --input-bg: #282828;
+      --input-border: #504945;
+    }
+
+    :root[data-theme="blue"] {
+      --primary-start: #0066cc;
+      --primary-end: #0052a3;
+      --primary-border: #0052a3;
+      --primary-badge: #0066cc;
+      --accent-color: #00cc66;
+      --input-bg: #1e1e1e;
+      --input-border: #555555;
+    }
+
+    :root[data-theme="flashbang"] {
+      --bg-gradient-start: #ffffff;
+      --bg-gradient-end: #f5f5f5;
+      --text-color: #111111;
+      --primary-start: #f0f0f0;
+      --primary-end: #e0e0e0;
+      --primary-border: #cccccc;
+      --primary-badge: #dddddd;
+      --btn-bg-start: #ffffff;
+      --btn-bg-end: #f0f0f0;
+      --btn-border: #cccccc;
+      --accent-color: #ff3333;
+      --link-color: #0055cc;
+      --input-bg: #ffffff;
+      --input-border: #cccccc;
+    }
+
+    /* ====== Manager Theme Variables ====== */
+    :root[data-view="manager"] {
+      --bg-gradient-start: #1a1a1a;
+      --bg-gradient-end: #2d2d2d;
+      --text-color: #f0f0f0;
+      --primary-start: #1a1a1a;
+      --primary-end: #0a0a0a;
+      --primary-border: #333333;
+      --primary-shadow: rgba(0, 0, 0, 0.4);
+      --primary-hover-start: #2a2a2a;
+      --primary-hover-end: #1a1a1a;
+      --accent-color: #888888;
+      --input-bg: #222222;
+      --input-border: #444444;
+      --input-text: #ffffff;
+    }
+
+    :root[data-view="manager"][data-theme="gruvbox"] {
+      --bg-gradient-start: #282828;
+      --bg-gradient-end: #3c3836;
+      --text-color: #ebdbb2;
+      --primary-start: #3c3836;
+      --primary-end: #282828;
+      --primary-border: #504945;
+      --primary-shadow: rgba(29, 32, 33, 0.5);
+      --primary-hover-start: #504945;
+      --primary-hover-end: #3c3836;
+      --accent-color: #d79921;
+      --input-bg: #3c3836;
+      --input-border: #504945;
+      --input-text: #ebdbb2;
+    }
+
+    :root[data-view="manager"][data-theme="blue"] {
+      --primary-start: #0066cc;
+      --primary-end: #0052a3;
+      --primary-border: #0052a3;
+      --primary-shadow: rgba(0, 102, 204, 0.3);
+      --primary-hover-start: #0077dd;
+      --primary-hover-end: #0063b4;
+      --accent-color: #0099ff;
+      --input-bg: #222222;
+      --input-border: #444444;
+      --input-text: #ffffff;
+    }
+
+    :root[data-view="manager"][data-theme="flashbang"] {
+      --bg-gradient-start: #ffffff;
+      --bg-gradient-end: #f4f4f5;
+      --text-color: #18181b;
+      --primary-start: #f4f4f5;
+      --primary-end: #e4e4e7;
+      --primary-border: #d4d4d8;
+      --primary-shadow: rgba(0, 0, 0, 0.1);
+      --primary-hover-start: #e4e4e7;
+      --primary-hover-end: #d4d4d8;
+      --accent-color: #2563eb;
+      --input-bg: #ffffff;
+      --input-border: #cccccc;
+      --input-text: #111111;
+    }
+
+    /* ====== Shared Reset & View Toggle ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      color: var(--text-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 0;
+      margin: 0;
+    }
+
+    :root:not([data-view="manager"]) body {
+      width: 300px;
+    }
+
+    :root[data-view="manager"] body {
+      width: auto;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    #managerView {
+      display: none;
+    }
+
+    :root[data-view="manager"] #popupView {
+      display: none;
+    }
+
+    :root[data-view="manager"] #managerView {
+      display: block;
+    }
+
+    /* ====== Popup View Styles ====== */
+    #popupView header {
+      background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+      padding: 15px;
+      text-align: center;
+      border-bottom: 2px solid var(--primary-border);
+    }
+
+    #popupView h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    #popupView .profile-buttons {
+      padding: 10px;
+    }
+
+    #popupView .profile-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--btn-bg-start) 0%, var(--btn-bg-end) 100%);
+      color: var(--text-color);
+      border: 1px solid var(--btn-border);
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #popupView .profile-btn:hover {
+      background: linear-gradient(135deg, var(--btn-bg-end) 0%, var(--btn-border) 100%);
+      border-color: #888;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    #popupView .profile-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    #popupView .profile-btn .badge {
+      background: var(--primary-badge);
+      color: var(--text-color);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    #popupView .profile-btn.auto {
+      border-left: 3px solid var(--accent-color);
+    }
+
+    #popupView .countdown {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-left: auto;
+    }
+
+    #popupView .footer {
+      padding: 10px;
+      text-align: center;
+      border-top: 1px solid var(--primary-border);
+    }
+
+    #popupView .footer a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    #popupView .footer a:hover {
+      text-decoration: underline;
+      color: #bbbbbb;
+    }
+
+    #popupView .empty-state {
+      padding: 30px 20px;
+      text-align: center;
+      color: #888;
+    }
+
+    #popupView .empty-state p {
+      margin-bottom: 15px;
+      font-size: 13px;
+    }
+
+    #popupView .empty-state a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #popupView .status-msg {
+      padding: 8px;
+      margin: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    #popupView .status-msg.success {
+      background: #00cc6644;
+      border: 1px solid #00cc66;
+      color: #00ff88;
+    }
+
+    #popupView .status-msg.error {
+      background: #cc000044;
+      border: 1px solid #cc0000;
+      color: #ff6666;
+    }
+
+    #popupView .slot-settings {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-gradient-end);
+      border-bottom: 1px solid var(--primary-border);
+      font-size: 11px;
+      color: var(--link-color);
+    }
+
+    #popupView .slot-settings button {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg-start);
+      color: var(--text-color);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #popupView .slot-settings button:hover {
+      background: var(--btn-bg-end);
+      border-color: var(--text-color);
+    }
+
+    #popupView .slot-settings input {
+      width: 32px;
+      text-align: center;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-color);
+      border-radius: 4px;
+      font-size: 12px;
+      padding: 2px;
+    }
+
+    #popupView .more-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px;
+      margin-top: 2px;
+      background: transparent;
+      border: 1px dashed var(--btn-border);
+      border-radius: 6px;
+      color: var(--link-color);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #popupView .more-toggle:hover {
+      color: var(--text-color);
+      border-color: var(--text-color);
+    }
+
+    #popupView .more-toggle .arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    #popupView .more-toggle.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    #popupView .more-list {
+      display: none;
+      padding-top: 6px;
+    }
+
+    #popupView .more-list .profile-btn.extra {
+      background: linear-gradient(135deg, #2a2a2a 0%, #353535 100%);
+      border-color: #444;
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+
+    /* ====== Manager View Styles ====== */
+    #managerView .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    #managerView header {
+      background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 4px 20px var(--primary-shadow);
+      border: 1px solid var(--primary-border);
+    }
+
+    #managerView header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    #managerView .subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+
+    #managerView section {
+      background: #2a2a2a;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #managerView section h2 {
+      color: var(--text-color);
+      margin-bottom: 20px;
+      font-size: 20px;
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 8px;
+    }
+
+    #managerView .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    #managerView .section-header h2 {
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+
+    #managerView .form-group {
+      margin-bottom: 20px;
+    }
+
+    #managerView label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #b3b3b3;
+      font-size: 14px;
+    }
+
+    #managerView input[type="text"],
+    #managerView input[type="number"],
+    #managerView input[type="password"],
+    #managerView textarea,
+    #managerView select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--input-text);
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    #managerView input[type="text"]:focus,
+    #managerView input[type="number"]:focus,
+    #managerView textarea:focus,
+    #managerView select:focus {
+      outline: none;
+      border-color: #0099ff;
+      box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.1);
+    }
+
+    #managerView textarea {
+      resize: vertical;
+      font-family: 'Courier New', monospace;
+      min-height: 80px;
+    }
+
+    #managerView input[type="number"] {
+      width: auto;
+      min-width: 80px;
+    }
+
+    #managerView small {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #888;
+      font-style: italic;
+    }
+
+    #managerView .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    #managerView .checkbox-group {
+      display: flex;
+      align-items: center;
+    }
+
+    #managerView .checkbox-group label {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    #managerView .checkbox-group input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+
+    #managerView .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    #managerView .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #managerView .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    #managerView .btn-primary {
+      background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+      border: 1px solid var(--primary-border);
+    }
+
+    #managerView .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover-start) 0%, var(--primary-hover-end) 100%);
+    }
+
+    #managerView .btn-secondary {
+      background: linear-gradient(135deg, #555 0%, #444 100%);
+    }
+
+    #managerView .btn-secondary:hover {
+      background: linear-gradient(135deg, #666 0%, #555 100%);
+    }
+
+    #managerView .btn-success {
+      background: linear-gradient(135deg, #00cc66 0%, #00aa55 100%);
+    }
+
+    #managerView .btn-success:hover {
+      background: linear-gradient(135deg, #00dd77 0%, #00bb66 100%);
+    }
+
+    #managerView .btn-info {
+      background: linear-gradient(135deg, #00aacc 0%, #0088aa 100%);
+    }
+
+    #managerView .btn-info:hover {
+      background: linear-gradient(135deg, #00bbdd 0%, #0099bb 100%);
+    }
+
+    #managerView .btn-edit {
+      background: linear-gradient(135deg, #3a7bd5 0%, #2b5ea7 100%);
+      color: #fff;
+    }
+
+    #managerView .btn-edit:hover {
+      background: linear-gradient(135deg, #4a8be5 0%, #3b6eb7 100%);
+    }
+
+    #managerView .btn-danger {
+      background: linear-gradient(135deg, #cc3333 0%, #aa2222 100%);
+      color: #fff;
+    }
+
+    #managerView .btn-danger:hover {
+      background: linear-gradient(135deg, #dd4444 0%, #bb3333 100%);
+    }
+
+    #managerView .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    #managerView .button-group-inline {
+      display: flex;
+      gap: 10px;
+    }
+
+    #managerView .edit-indicator {
+      background: linear-gradient(135deg, #ff9500 0%, #ff8000 100%);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(255, 149, 0, 0.3);
+    }
+
+    #managerView .profile-list {
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    #managerView .item {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    #managerView .item:hover {
+      background: #252525;
+      border-color: #555;
+      transform: translateX(5px);
+    }
+
+    #managerView .item.editing {
+      border-color: #ff9500;
+      background: #2a2410;
+      box-shadow: 0 0 0 2px rgba(255, 149, 0, 0.2);
+    }
+
+    #managerView .item span {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    #managerView .item div {
+      display: flex;
+      gap: 8px;
+    }
+
+    #managerView .item .btn {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    #managerView .message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    #managerView .message.ok {
+      background: rgba(0, 204, 102, 0.2);
+      border: 1px solid #00cc66;
+      color: #00ff88;
+    }
+
+    #managerView .message.warn {
+      background: rgba(255, 149, 0, 0.2);
+      border: 1px solid #ff9500;
+      color: #ffaa33;
+    }
+
+    #managerView footer {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 12px;
+      border-top: 1px solid #333;
+      margin-top: 20px;
+    }
+
+    #managerView footer p {
+      margin: 5px 0;
+    }
+
+    #managerView .btn-star {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #555;
+      padding: 2px 8px 2px 0;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    #managerView .btn-star:hover {
+      color: #ffcc00;
+      transform: scale(1.2);
+    }
+
+    #managerView .btn-star.active {
+      color: #ffcc00;
+      text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+    }
+
+    #managerView .item.quick-access {
+      border-left: 3px solid #ffcc00;
+    }
+
+    :root[data-view="manager"] ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    :root[data-view="manager"] ::-webkit-scrollbar-track {
+      background: #1e1e1e;
+      border-radius: 5px;
+    }
+
+    :root[data-view="manager"] ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 5px;
+    }
+
+    :root[data-view="manager"] ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    @media (max-width: 768px) {
+      #managerView .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      #managerView .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #managerView .button-group-inline {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      #managerView .button-group-inline .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ====== Popup View ====== -->
+  <div id="popupView">
+    <header>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 10px;">
+        <h1>🔐 Autom8ed Vault</h1>
+        <select id="workspaceSwitcher"
+          style="padding: 4px 8px; font-size: 11px; border-radius: 4px; border: 1px solid var(--primary-border); background: var(--primary-badge); color: var(--text-color); cursor: pointer; text-align: center;">
+          <option value="Default">Default</option>
+        </select>
+      </div>
+    </header>
+
+    <div id="statusMsg" class="status-msg"></div>
+
+    <div id="unlockScreen" style="padding: 20px; text-align: center;">
+      <p style="margin-bottom: 15px; font-size: 13px;">🔒 Vault is Locked</p>
+      <input type="password" id="masterPassword" placeholder="Master Password"
+        style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); margin-bottom: 10px;">
+      <button id="unlockBtn" class="profile-btn" style="justify-content: center; background: var(--primary-badge);">Unlock
+        Vault</button>
+    </div>
+
+    <div id="vaultContent" style="display: none;">
+      <div class="slot-settings">
+        <span>Quick slots:</span>
+        <button id="slotMinus" title="Fewer">−</button>
+        <input id="slotCount" type="text" readonly>
+        <button id="slotPlus" title="More">+</button>
+      </div>
+
+      <div id="profileButtons" class="profile-buttons">
+        <div class="empty-state">
+          <p>⏳ Loading profiles...</p>
+        </div>
+      </div>
+
+      <div style="padding: 0 10px 6px;">
+        <button id="moreToggle" class="more-toggle">
+          <span>More Accounts</span>
+          <span class="more-count"></span>
+          <span class="arrow">▼</span>
+        </button>
+        <div id="moreList" class="more-list"></div>
+      </div>
+
+      <div class="footer">
+        <a href="vault.html?view=manager" target="_blank">⚙️ Manage Profiles</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Manager View ====== -->
+  <div id="managerView">
+    <div class="container">
+      <header>
+        <h1>🔐 Autom8ed Vault</h1>
+        <p class="subtitle">Secure offline TOTP management with intelligent auto-injection.</p>
+      </header>
+
+      <section class="workspace-section">
+        <div style="display:flex; align-items:center; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
+          <div style="display:flex; align-items:center; gap: 10px;">
+            <label for="workspaceSelect" style="font-weight: 600;">Active Workspace:</label>
+            <select id="workspaceSelect"
+              style="padding: 8px; border-radius: 4px; border: 1px solid var(--input-border, #555); background: var(--input-bg, #1e1e1e); color: var(--input-text, #fff); min-width: 150px;">
+              <option value="Default">Default</option>
+            </select>
+
+            <label for="themeSelect" style="font-weight: 600; margin-left: 15px;">Theme:</label>
+            <select id="themeSelect"
+              style="padding: 8px; border-radius: 4px; border: 1px solid var(--input-border, #555); background: var(--input-bg, #1e1e1e); color: var(--input-text, #fff);">
+              <option value="black">Black (Night)</option>
+              <option value="gruvbox">Gruvbox Dark</option>
+              <option value="blue">Classic Blue</option>
+              <option value="flashbang">Flashbang (Light)</option>
+            </select>
+          </div>
+          <div class="button-group-inline">
+            <button id="addWorkspaceBtn" class="btn btn-info">➕ New Workspace</button>
+            <button id="renameWorkspaceBtn" class="btn btn-secondary">✏️ Rename</button>
+            <button id="deleteWorkspaceBtn" class="btn btn-danger">🗑️ Delete</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Add / Edit Profile</h2>
+
+        <div id="currentEdit" class="edit-indicator" style="display:none;"></div>
+
+        <div class="form-group">
+          <label for="secret">Secret (Base32 or otpauth:// URI):</label>
+          <textarea id="secret" rows="3" placeholder="Paste Base32 secret or otpauth:// URI here..."></textarea>
+          <small>Supports: Base32 secrets, otpauth://totp/... URIs, or otpauth-migration:// bulk import</small>
+        </div>
+
+        <div class="form-group">
+          <label for="label">Display Label (shown on button):</label>
+          <input type="text" id="label" placeholder="e.g., O365, VPN, GitHub, etc.">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="digits">Digits:</label>
+            <input type="number" id="digits" value="6" min="6" max="8">
+          </div>
+
+          <div class="form-group">
+            <label for="period">Period (seconds):</label>
+            <input type="number" id="period" value="30" min="15" max="60">
+          </div>
+
+          <div class="form-group">
+            <label for="algo">Algorithm:</label>
+            <select id="algo">
+              <option value="SHA1">SHA1</option>
+              <option value="SHA256">SHA256</option>
+              <option value="SHA512">SHA512</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="selector">CSS Selector (optional - for auto-injection):</label>
+          <input type="text" id="selector" placeholder="e.g., #tokencode, input[name='otp']">
+          <small>Leave empty to skip auto-injection for this profile</small>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="autoSubmit">
+            Auto-submit form after injection
+          </label>
+        </div>
+
+        <div class="form-group checkbox-group" style="margin-top: 10px;">
+          <label>
+            <input type="checkbox" id="autoInjectLoad">
+            ⚡ Enable Auto-Inject on Page Load
+          </label>
+        </div>
+        <div class="form-group" id="autoInjectUrlGroup" style="display: none; margin-top: 10px; margin-left: 24px;">
+          <label for="autoInjectUrl">Target URL for auto-injection:</label>
+          <input type="text" id="autoInjectUrl" placeholder="e.g., https://weblogin.uu.se/*">
+          <small style="color: #ffaa00;">Requires granting permission for this specific site.</small>
+        </div>
+
+        <div class="button-group">
+          <button id="save" class="btn btn-primary">💾 Save Profile</button>
+          <button id="clearBtn" class="btn btn-secondary">🗑️ Clear Form</button>
+        </div>
+
+        <div id="msg" class="message"></div>
+      </section>
+
+      <section class="list-section">
+        <div class="section-header">
+          <h2>Saved Profiles</h2>
+          <div class="button-group-inline">
+            <button id="exportBtn" class="btn btn-success">📤 Export Vault</button>
+            <button id="importBtn" class="btn btn-info">📥 Import Vault</button>
+          </div>
+        </div>
+        <small style="display:block;margin-bottom:12px;color:#888;">Click ★ to select which accounts appear in the popup
+          quick-access area. Sorted A–Z.</small>
+
+        <div id="list" class="profile-list">
+          <div style="color:#888;padding:20px;text-align:center;">Loading...</div>
+        </div>
+
+        <input type="file" id="file" accept=".json" style="display:none;">
+      </section>
+
+      <section class="form-section" style="margin-top:10px;">
+        <h2>⚙️ Popup Settings</h2>
+        <div class="form-group">
+          <label for="popupSlotsInput">Quick-access slots shown in popup (1–20):</label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="number" id="popupSlotsInput" value="4" min="1" max="20" style="width:70px;">
+            <button id="saveSlotsBtn" class="btn btn-primary" style="padding:6px 14px;">Save</button>
+          </div>
+          <small>Accounts beyond this count are accessible via the "More Accounts" drawer in the popup.</small>
+        </div>
+        <div id="slotsMsg" class="message"></div>
+      </section>
+
+      <footer>
+        <p>🚀 Autom8ed Vault | Created by Autom8ed</p>
+        <p>Features: ★ Quick-access selection • A–Z sorting • Auto-label extraction • Base32 validation • Import
+          validation • Duplicate detection</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="vault.js"></script>
+</body>
+
+</html>

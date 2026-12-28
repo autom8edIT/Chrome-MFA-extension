@@ -102,10 +102,16 @@ function Copy-Extension([string]$Source) {
     # Chromium derives unpacked IDs from this path; retain the original directory across upgrades.
     $dest = Join-Path $installRoot "1.0.0"
     New-Item -ItemType Directory -Path $dest -Force | Out-Null
-    Get-ChildItem -LiteralPath $Source -File | Where-Object {
+    $assets = @(Get-ChildItem -LiteralPath $Source -File | Where-Object {
         $_.Extension -in @(".js", ".html", ".css", ".png") -or $_.Name -eq "manifest.json"
-    } | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $dest $_.Name) -Force
+    })
+    $keep = @($assets | ForEach-Object { $_.Name })
+    Get-ChildItem -LiteralPath $dest -File | Where-Object {
+        ($_.Extension -in @(".js", ".html", ".css", ".png") -or $_.Name -eq "manifest.json") -and
+        $_.Name -notin $keep
+    } | Remove-Item -LiteralPath { $_.FullName } -Force
+    foreach ($asset in $assets) {
+        Copy-Item -LiteralPath $asset.FullName -Destination (Join-Path $dest $asset.Name) -Force
     }
     return [pscustomobject]@{ Dir = $dest }
 }

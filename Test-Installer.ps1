@@ -35,19 +35,21 @@ try {
 
     $source = Join-Path $fixture "extension"
     New-Item -ItemType Directory -Path $source | Out-Null
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot "manifest.json"), (Join-Path $PSScriptRoot "popup.js") -Destination $source
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot "manifest.json"), (Join-Path $PSScriptRoot "vault.js") -Destination $source
     Set-Content -LiteralPath (Join-Path $source "installer-only.cpp") -Value "not an extension asset"
     $script:installRoot = Join-Path $fixture "installed"
     $payload = Copy-Extension $source
     Assert-True (Test-Path -LiteralPath (Join-Path $payload.Dir "manifest.json")) "Extension manifest was not staged."
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $payload.Dir "installer-only.cpp"))) "Installer code leaked into extension assets."
     Assert-True ($payload.Dir -eq (Join-Path $script:installRoot "1.0.0")) "Setup changed the legacy extension identity path."
+    Set-Content -LiteralPath (Join-Path $payload.Dir "legacy-popup.js") -Value "stale asset"
     $upgrade = Get-Content -LiteralPath (Join-Path $source "manifest.json") -Raw | ConvertFrom-Json
     $upgrade.version = "1.0.2"
     $upgrade | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $source "manifest.json")
     $upgraded = Copy-Extension $source
     Assert-True ($upgraded.Dir -eq $payload.Dir) "A version update changed the path-derived extension ID."
     Assert-True ((Get-Content -LiteralPath (Join-Path $upgraded.Dir "manifest.json") -Raw | ConvertFrom-Json).version -eq "1.0.2") "Upgrade did not copy the new manifest."
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $upgraded.Dir "legacy-popup.js"))) "Upgrade left stale extension assets behind."
 
     $script:codes = @{}
     $script:calls = [Collections.Generic.List[string]]::new()
