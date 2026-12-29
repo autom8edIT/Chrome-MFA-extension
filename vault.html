@@ -691,6 +691,103 @@
       gap: 15px;
     }
 
+    #managerView .qr-dropzone {
+      position: relative;
+      border-radius: 8px;
+      border: 1.5px dashed transparent;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    #managerView .qr-dropzone.drag-over {
+      border-color: var(--accent-color);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    #managerView .qr-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    #managerView .qr-toolbar small {
+      margin: 0;
+    }
+
+    #managerView .qr-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #managerView .btn-qr {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #1e2d4a 0%, #152138 100%);
+      border: 1px solid var(--accent-color);
+      color: var(--accent-bright);
+    }
+
+    #managerView .btn-qr:hover {
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    #managerView .qr-cam-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--accent-color);
+      text-align: center;
+    }
+
+    #managerView .qr-cam-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--primary-border);
+    }
+
+    #managerView #qrCamVideo {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      max-height: 300px;
+      background: #000;
+      transform: scaleX(-1);
+    }
+
+    #managerView .qr-cam-reticle {
+      position: absolute;
+      inset: 16% 24%;
+      border: 2px dashed rgba(251, 191, 36, 0.85);
+      border-radius: 10px;
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(6, 11, 22, 0.28);
+    }
+
+    #managerView .qr-cam-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    #managerView #qrCamStatus {
+      font-size: 12.5px;
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
     #managerView .checkbox-group {
       display: flex;
       align-items: center;
@@ -1046,9 +1143,28 @@
         <div id="currentEdit" class="edit-indicator" style="display:none;"></div>
 
         <div class="form-group">
-          <label for="secret">Secret (Base32 or otpauth:// URI):</label>
-          <textarea id="secret" rows="3" placeholder="Paste Base32 secret or otpauth:// URI here..."></textarea>
-          <small>Supports: Base32 secrets, otpauth://totp/... URIs, or otpauth-migration:// bulk import</small>
+          <label for="secret">Secret (QR Code Image, Base32, or otpauth:// URI):</label>
+          <div id="secretDropZone" class="qr-dropzone">
+            <textarea id="secret" rows="3" placeholder="Drop or Ctrl+V a QR screenshot here, or paste a Base32 / otpauth:// URI..."></textarea>
+          </div>
+          <div class="qr-toolbar">
+            <small>Supports: QR drag &amp; drop / Ctrl+V / upload / webcam, Base32, otpauth://, and Google Auth bulk export QR</small>
+            <div class="qr-actions">
+              <button type="button" id="scanQrBtn" class="btn btn-qr">📷 Scan QR Image</button>
+              <button type="button" id="scanCamBtn" class="btn btn-qr">🎥 Scan Webcam</button>
+            </div>
+          </div>
+          <div id="qrCamPanel" class="qr-cam-panel">
+            <div class="qr-cam-wrap">
+              <video id="qrCamVideo" autoplay playsinline muted></video>
+              <div class="qr-cam-reticle"></div>
+            </div>
+            <div class="qr-cam-bar">
+              <span id="qrCamStatus">Hold your phone's QR code steady inside the frame...</span>
+              <button type="button" id="stopCamBtn" class="btn btn-danger" style="padding: 6px 14px; font-size: 12.5px;">Stop Camera</button>
+            </div>
+          </div>
+          <input type="file" id="qrFile" accept="image/*" style="display:none;">
         </div>
 
         <div class="form-group">
@@ -1078,9 +1194,9 @@
         </div>
 
         <div class="form-group">
-          <label for="selector">CSS Selector (optional - for auto-injection):</label>
-          <input type="text" id="selector" placeholder="e.g., #tokencode, input[name='otp']">
-          <small>Leave empty to skip auto-injection for this profile</small>
+          <label for="selector">CSS Selector (optional — auto-detected for most sites):</label>
+          <input type="text" id="selector" placeholder="Leave blank for smart auto-detect (or e.g., #app_totp, #tokencode)">
+          <small>Optional: leave empty to auto-detect common MFA inputs (GitHub, Microsoft 365, Google, AWS, etc.)</small>
         </div>
 
         <div class="form-group checkbox-group">

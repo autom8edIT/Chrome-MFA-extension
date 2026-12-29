@@ -145,7 +145,8 @@ into normal profiles.
 
 ### Adding Your First Profile
 1. **Click extension icon** → **"⚙️ Manage Profiles"**
-2. **Paste your secret** (supports 3 formats):
+2. **Import your secret** (supports 4 formats):
+   - **QR code image or webcam** (drag & drop onto the Secret box, `Ctrl+V` paste a screenshot, click **📷 Scan QR Image**, or click **🎥 Scan Webcam** to hold your phone's Google Authenticator Export QR up to your camera — zero files saved to cloud)
    - **Base32 secret**: `ABCDEFGHJKLMNOPQRSTUVWZ`
    - **otpauth:// URI**: `otpauth://totp/Twitter:@user?secret=ABCDEF...`
    - **Google Auth migration**: `otpauth-migration://offline?data=...`
